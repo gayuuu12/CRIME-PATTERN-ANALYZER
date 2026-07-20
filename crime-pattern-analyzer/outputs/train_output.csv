@@ -1,0 +1,2 @@
+accuracy,rows_used,model_path
+0.947,720,models/catboost_classifier.pkl

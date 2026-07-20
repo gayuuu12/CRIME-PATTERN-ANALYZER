@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Pattern Analyzer Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(8,16,40,0.76), rgba(8,16,40,0.76)),
+                url("{{ url_for('static', filename='images/crime_bg.png') }}") no-repeat center center/cover;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #dbe7ff;
+            font-size: 18px;
+        }
+
+        .summary-box {
+            background: rgba(255,255,255,0.94);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+            color: #12233f;
+            margin-bottom: 22px;
+            line-height: 1.8;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.94);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+            color: #12233f;
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            color: #143d84;
+        }
+
+        .section p {
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #1f4ed8;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #163ea8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #d7dce5;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background: #143d84;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background: #f6f8fc;
+        }
+
+        .back-wrap {
+            text-align: center;
+            margin-top: 26px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="hero">
+            <h1>Crime Pattern Analyzer Dashboard</h1>
+            <p>Integrated output page for all project modules</p>
+        </div>
+
+        <div class="summary-box">
+            <b>Project Summary:</b><br>
+            This dashboard combines the main outputs of the Crime Pattern Analyzer framework:
+            CatBoost-based classification, Prophet forecasting, temporal sequential forecasting, historical crime-type analysis,
+            and Folium map visualization.
+        </div>
+
+        <div class="section">
+            <h2>Train Classification Output</h2>
+            {% if train_output %}
+                <p><b>Accuracy:</b> {{ train_output.accuracy }}</p>
+                <p><b>Rows Used:</b> {{ train_output.rows_used }}</p>
+                <p><b>Model Path:</b> {{ train_output.model_path }}</p>
+            {% else %}
+                <p>No training output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Classification Output</h2>
+            {% if classification_output %}
+                <p><b>State:</b> {{ classification_output.state }}</p>
+                <p><b>Year:</b> {{ classification_output.year }}</p>
+                <p><b>Crime Type:</b> {{ classification_output.crime_type }}</p>
+                <p><b>Predicted Severity:</b> {{ classification_output.severity }}</p>
+            {% else %}
+                <p>No classification output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Forecast Output</h2>
+            {% if forecast_output %}
+                <p><b>CSV Path:</b> {{ forecast_output.csv_path }}</p>
+                <p><b>Graph Path:</b> {{ forecast_output.graph_path }}</p>
+                <a class="btn" href="{{ url_for('outputs_file', filename='prophet_forecast.png') }}" target="_blank">Open Forecast Graph</a>
+                <a class="btn" href="{{ url_for('outputs_file', filename='forecast_total_ipc.csv') }}" target="_blank">Open Forecast CSV</a>
+            {% else %}
+                <p>No forecast output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Folium Map Output</h2>
+            {% if map_output %}
+                <p><b>Year:</b> {{ map_output.year }}</p>
+                <p><b>Map Path:</b> {{ map_output.map_path }}</p>
+                <a class="btn" href="{{ url_for('outputs_file', filename='city_comparison_map.html') }}" target="_blank">Open Crime Map</a>
+            {% else %}
+                <p>No map output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>GRU Output</h2>
+            {% if gru_output %}
+                <table>
+                    <tr>
+                        <th>YEAR</th>
+                        <th>GRU_PRED_TOTAL_IPC</th>
+                    </tr>
+                    {% for row in gru_output %}
+                    <tr>
+                        <td>{{ row.YEAR }}</td>
+                        <td>{{ row.GRU_PRED_TOTAL_IPC }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                <a class="btn" href="{{ url_for('outputs_file', filename='gru_forecast_total_ipc.csv') }}" target="_blank">Open GRU CSV</a>
+            {% else %}
+                <p>No GRU output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Crime-Type Analysis Output</h2>
+            {% if crime_types_output %}
+                <table>
+                    <tr>
+                        <th>State</th>
+                        <th>Crime Type</th>
+                        <th>Count</th>
+                    </tr>
+                    {% for row in crime_types_output %}
+                    <tr>
+                        <td>{{ row.state }}</td>
+                        <td>{{ row.crime_type }}</td>
+                        <td>{{ row.count }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>No crime-type analysis output available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="back-wrap">
+            <a href="{{ url_for('index') }}" class="btn">Back</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folium Crime Map</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(8,16,40,0.74), rgba(8,16,40,0.74)),
+                url("{{ url_for('static', filename='images/crime_bg.png') }}") no-repeat center center/cover;
+            min-height: 100vh;
+        }
+
+        .page-box {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 34px;
+            border-radius: 22px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: center;
+            color: #0b1635;
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .subtext {
+            text-align: center;
+            color: #4a5672;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .note-box {
+            background: #f8fbff;
+            border-left: 6px solid #1f4ed8;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            color: #1d2742;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #162342;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid #cfd8e3;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1f4ed8;
+            box-shadow: 0 0 0 3px rgba(31, 78, 216, 0.12);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            background: #1f4ed8;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #163ea8;
+        }
+
+        .result-box {
+            background: #eef4ff;
+            border-left: 6px solid #1f4ed8;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 24px;
+        }
+
+        .result-box h2 {
+            margin-top: 0;
+            color: #16306d;
+        }
+
+        .result-box p {
+            color: #1d2742;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .error-box {
+            background: #fff0f0;
+            border-left: 6px solid #d93025;
+        }
+
+        .error-box h2,
+        .error-box p {
+            color: #9b1c1c;
+        }
+
+        .back-wrap {
+            text-align: center;
+            margin-top: 26px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-box">
+        <h1>Folium Crime Map</h1>
+
+        <p class="subtext">
+            Generate an interactive crime map for Tamil Nadu and Karnataka using year-based crime values.
+        </p>
+
+        <div class="note-box">
+            <b>Note:</b><br>
+            If the entered year is between <b>2001 and 2012</b>, the map shows
+            <b>historical Total IPC crime data</b>.<br>
+            If the entered year is above <b>2012</b>, the map shows
+            <b>predicted Total IPC crime values</b> using the trained model.<br>
+            Circle size reflects crime intensity.
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="year">Enter Year</label>
+                <input
+                    type="number"
+                    name="year"
+                    id="year"
+                    min="2001"
+                    max="2035"
+                    value="2012"
+                    required
+                >
+            </div>
+
+            <div class="center">
+                <button type="submit" class="btn">Generate Map</button>
+            </div>
+        </form>
+
+        {% if result %}
+            {% if result.error %}
+                <div class="result-box error-box">
+                    <h2>Error</h2>
+                    <p>{{ result.error }}</p>
+                </div>
+            {% else %}
+                <div class="result-box">
+                    <h2>Map Generated Successfully</h2>
+                    <p>
+                        The Folium crime map has been created successfully.
+                    </p>
+                    <p>
+                        Click the button below to open the interactive city-based crime map.
+                    </p>
+                    <p>
+                        <a class="btn" href="{{ url_for('outputs_file', filename='city_comparison_map.html') }}" target="_blank">
+                            Open Crime Map
+                        </a>
+                    </p>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="back-wrap">
+            <a href="{{ url_for('index') }}" class="btn">Back</a>
+        </div>
+    </div>
+</body>
+</html>

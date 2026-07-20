@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime-Type Analysis</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(8,16,40,0.75), rgba(8,16,40,0.75)),
+        url("{{ url_for('static', filename='images/crime_bg.png') }}")
+        no-repeat center center/cover;
+}
+
+/* MAIN BOX */
+.page-box {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.96);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #0b1635;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* NOTE BOX */
+.note-box {
+    background: #eef4ff;
+    border-left: 6px solid #1f4ed8;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+/* FORM */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+}
+
+label {
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+.center {
+    text-align: center;
+}
+
+.btn {
+    background: #1f4ed8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #163ea8;
+}
+
+/* RESULT GRID */
+.result-grid {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* STATE CARD */
+.state-card {
+    flex: 1;
+    background: #f8fbff;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 6px solid #1f4ed8;
+}
+
+.state-card h3 {
+    margin-top: 0;
+    color: #143d84;
+}
+
+/* LIST */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    font-size: 14px;
+}
+
+th {
+    background: #1f4ed8;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f6ff;
+}
+
+/* BACK BUTTON */
+.back {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .form-row, .result-grid {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-box">
+
+<h1>Crime-Type Analysis</h1>
+<p class="subtitle">Top crimes and yearly trend comparison</p>
+
+<div class="note-box">
+<b>Note:</b> This module uses historical data only (2001–2012).
+Future predictions are handled by Forecast and GRU modules.
+</div>
+
+<form method="POST">
+
+<div class="form-row">
+    <div class="form-group">
+        <label>State 1</label>
+        <select name="state1">
+            {% for s in states_list %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>State 2</label>
+        <select name="state2">
+            {% for s in states_list %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="center">
+    <button type="submit" class="btn">Analyze</button>
+</div>
+
+</form>
+
+{% if result %}
+
+<div class="result-grid">
+
+<!-- STATE A -->
+<div class="state-card">
+    <h3>{{ result.A.state }}</h3>
+
+    <ul>
+        {% for k,v in result.A.top5.items() %}
+        <li><b>{{ k }}</b>: {{ v }}</li>
+        {% endfor %}
+    </ul>
+
+    <table>
+        <tr>
+            {% for c in result.A.trend_cols %}
+            <th>{{ c }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in result.A.trend_rows %}
+        <tr>
+            {% for c in result.A.trend_cols %}
+            <td>{{ row[c] }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- STATE B -->
+<div class="state-card">
+    <h3>{{ result.B.state }}</h3>
+
+    <ul>
+        {% for k,v in result.B.top5.items() %}
+        <li><b>{{ k }}</b>: {{ v }}</li>
+        {% endfor %}
+    </ul>
+
+    <table>
+        <tr>
+            {% for c in result.B.trend_cols %}
+            <th>{{ c }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in result.B.trend_rows %}
+        <tr>
+            {% for c in result.B.trend_cols %}
+            <td>{{ row[c] }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</div>
+
+{% endif %}
+
+<div class="back">
+    <a href="{{ url_for('index') }}" class="btn">Back</a>
+</div>
+
+</div>
+
+</body>
+</html>

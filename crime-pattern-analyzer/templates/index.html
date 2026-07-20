@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Pattern Analyzer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(7, 18, 45, 0.76), rgba(7, 18, 45, 0.76)),
+                url("{{ url_for('static', filename='images/crime_bg.png') }}") no-repeat center center/cover;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+    margin: 0 0 12px;
+    font-size: 56px;
+    font-weight: 800;
+    color: #ffffff; /* WHITE TEXT */
+    text-shadow: 0 4px 12px rgba(0,0,0,0.6); /* GLOW */
+}
+
+        .hero p {
+    margin: 0;
+    font-size: 20px;
+    color: #dbeafe; /* LIGHT BLUE */
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .module-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 28px;
+            min-height: 215px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+        }
+
+        .module-card h2 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: #071c52;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .module-card p {
+            margin: 0;
+            color: #465577;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .highlight-card {
+            border: 2px solid rgba(31, 78, 216, 0.18);
+        }
+
+        @media (max-width: 1100px) {
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .page {
+                padding: 20px 14px 34px;
+            }
+
+            .module-card {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="hero">
+            <h1>Crime Pattern Analyzer</h1>
+            <p>
+                An integrated framework for crime severity classification, historical crime analysis,
+                future crime forecasting, and map-based visualization.
+            </p>
+        </div>
+
+        <div class="module-grid">
+            <a class="module-link" href="{{ url_for('train') }}">
+                <div class="module-card highlight-card">
+                    <h2>Train Classification Model</h2>
+                    <p>
+                        Train the CatBoost classifier to classify crime severity
+                        as Low, Medium, or High.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('classification') }}">
+                <div class="module-card">
+                    <h2>Crime Severity Prediction</h2>
+                    <p>
+                        Predict the severity of a selected crime type using
+                        state, year, and crime category inputs.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('forecast') }}">
+                <div class="module-card highlight-card">
+                    <h2>Forecast (Prophet)</h2>
+                    <p>
+                        Generate future Total IPC crime trend forecasting
+                        using historical yearly records.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('gru') }}">
+                <div class="module-card">
+                    <h2>GRU Forecast</h2>
+                    <p>
+                        Generate future Total IPC crime values using the
+                        temporal sequential forecasting module.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('crime_types') }}">
+                <div class="module-card">
+                    <h2>Crime-Type Analysis</h2>
+                    <p>
+                        Compare top crime categories between Tamil Nadu
+                        and Karnataka using historical crime data.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('map_view') }}">
+                <div class="module-card">
+                    <h2>Folium Crime Map</h2>
+                    <p>
+                        Visualize historical or predicted Total IPC crime values
+                        on an interactive city-based map.
+                    </p>
+                </div>
+            </a>
+
+            <a class="module-link" href="{{ url_for('dashboard') }}">
+                <div class="module-card highlight-card">
+                    <h2>Dashboard</h2>
+                    <p>
+                        View integrated outputs from all modules including
+                        classification, forecasting, analysis, and visualization.
+                    </p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

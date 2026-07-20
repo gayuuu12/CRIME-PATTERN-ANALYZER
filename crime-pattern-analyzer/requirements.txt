@@ -1,0 +1,10 @@
+flask
+pandas
+numpy
+scikit-learn
+catboost
+prophet
+folium
+joblib
+matplotlib
+tensorflow==2.10.0

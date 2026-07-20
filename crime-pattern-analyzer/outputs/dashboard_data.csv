@@ -1,0 +1,34 @@
+module,state,year,input_value,output_value,status,timestamp
+Prepare Data,"Tamil Nadu, Karnataka",,"Selected States: Tamil Nadu, Karnataka",Processed and saved: Rows=24 | Long Rows=720,Success,2026-03-23 19:40:00
+Crime-Type Analysis,"Tamil Nadu, Karnataka",,Compare: Tamil Nadu vs Karnataka,Top crime comparison generated,Success,2026-03-23 19:40:06
+Train CatBoost,"Tamil Nadu, Karnataka",,"Training on states: Tamil Nadu, Karnataka","RMSE=12.039, MAE=10.33, R2=1.0, Rows Used=24",Success,2026-03-23 19:40:13
+Predict Total IPC,Tamil Nadu,2027,"State=Tamil Nadu, Year=2027",Predicted Total IPC=200461.06,Success,2026-03-23 19:40:27
+Forecast (Prophet),"Tamil Nadu, Karnataka",,"States=Tamil Nadu, Karnataka, Periods=18",Forecast generated for 18 periods.,Success,2026-03-23 19:40:39
+Folium Map,"Tamil Nadu, Karnataka",2027,Year=2027,Crime map generated: outputs/city_comparison_map.html,Success,2026-03-23 19:41:10
+Crime Classification,Karnataka,2027,"State=Karnataka, Year=2027, Crime Type=KIDNAPPING & ABDUCTION",Predicted Severity=Medium,Success,2026-03-23 19:41:32
+Prepare Data,"Tamil Nadu, Karnataka",,"Selected States: Tamil Nadu, Karnataka",Processed and saved: Rows=24 | Long Rows=720,Success,2026-03-23 20:03:27
+Prepare Data,"Tamil Nadu, Karnataka",,"Selected States: Tamil Nadu, Karnataka",Processed and saved: Rows=24 | Long Rows=720,Success,2026-03-23 20:03:48
+Crime-Type Analysis,"Tamil Nadu, Karnataka",,Compare: Tamil Nadu vs Karnataka,Top crime comparison generated,Success,2026-03-23 20:04:47
+Train CatBoost,"Tamil Nadu, Karnataka",,"Training on states: Tamil Nadu, Karnataka","RMSE=12.039, MAE=10.33, R2=1.0, Rows Used=24",Success,2026-03-23 20:05:55
+Predict Total IPC,Karnataka,2027,"State=Karnataka, Year=2027",Predicted Total IPC=134019.25,Success,2026-03-23 20:06:39
+Forecast (Prophet),"Tamil Nadu, Karnataka",,"States=Tamil Nadu, Karnataka, Periods=18",Forecast generated for 18 periods.,Success,2026-03-23 20:07:19
+Folium Map,"Tamil Nadu, Karnataka",2027,Year=2027,Crime map generated: outputs/city_comparison_map.html,Success,2026-03-23 20:10:03
+Crime Classification,Tamil Nadu,2027,"State=Tamil Nadu, Year=2027, Crime Type=BURGLARY",Predicted Severity=High,Success,2026-03-23 20:11:54
+Forecast (Prophet),Tamil Nadu,,"States=Tamil Nadu, Periods=18",Forecast generated for 18 periods.,Success,2026-03-23 22:10:35
+Forecast (Prophet),All States,,"States=All States, Periods=12",Forecast generated for 12 periods.,Success,2026-03-23 22:11:22
+Forecast (Prophet),All States,,"States=All States, Periods=8",Forecast generated for 8 periods.,Success,2026-03-23 22:11:39
+Forecast (Prophet),Tamil Nadu,,"States=Tamil Nadu, Periods=8",Forecast generated for 8 periods.,Success,2026-03-23 22:11:52
+Forecast (Prophet),Karnataka,,"States=Karnataka, Periods=18",Forecast generated for 18 periods.,Success,2026-03-23 22:12:04
+Train CatBoost,Karnataka,,Training on states: Karnataka,"RMSE=0.341, MAE=0.28, R2=1.0, Rows Used=12",Success,2026-03-23 22:12:32
+Train CatBoost,Tamil Nadu,,Training on states: Tamil Nadu,"RMSE=1.345, MAE=1.098, R2=1.0, Rows Used=12",Success,2026-03-23 22:12:46
+Prepare Data,Tamil Nadu,,Selected States: Tamil Nadu,Processed and saved: Rows=12 | Long Rows=360,Success,2026-03-24 08:56:56
+Predict Total IPC,Tamil Nadu,2027,"State=Tamil Nadu, Year=2027",Predicted Total IPC=200472.76,Success,2026-03-24 08:57:33
+Folium Map,"Tamil Nadu, Karnataka",2012,Year=2012,Crime map generated: outputs/city_comparison_map.html,Success,2026-03-24 09:00:48
+Prepare Data,Tamil Nadu,,Selected States: Tamil Nadu,Processed and saved: Rows=12 | Long Rows=360,Success,2026-03-24 15:15:11
+Crime-Type Analysis,"Tamil Nadu, Karnataka",,Compare: Tamil Nadu vs Karnataka,Top crime comparison generated,Success,2026-03-24 15:15:25
+Train CatBoost,"Tamil Nadu, Karnataka",,"Training on states: Tamil Nadu, Karnataka","RMSE=12.039, MAE=10.33, R2=1.0, Rows Used=24",Success,2026-03-24 15:15:42
+Predict Total IPC,Tamil Nadu,2028,"State=Tamil Nadu, Year=2028",Predicted Total IPC=200461.06,Success,2026-03-24 15:16:01
+Forecast (Prophet),Karnataka,,"States=Karnataka, Periods=18",Forecast generated for 18 periods.,Success,2026-03-24 15:16:13
+Crime Classification,,,Train classifier,Crime classification model trained successfully.,Success,2026-03-24 15:17:33
+Crime Classification,,,Train classifier,Crime classification model trained successfully.,Success,2026-03-24 15:17:36
+Prepare Data,"Tamil Nadu, Karnataka",,"Selected States: Tamil Nadu, Karnataka",Processed and saved: Rows=24 | Long Rows=720,Success,2026-03-24 19:41:44
